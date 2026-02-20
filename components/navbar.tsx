@@ -1,10 +1,10 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import Link from "next/link"
-import { useState } from "react"
-import { Menu, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { href: "#speakers", label: "Speakers" },
@@ -13,10 +13,10 @@ const navLinks = [
   { href: "#venue", label: "Sede" },
   { href: "#cfp", label: "CFP" },
   { href: "#sponsors", label: "Colaboradores" },
-]
+];
 
 export function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-md">
@@ -27,14 +27,17 @@ export function Navbar() {
             alt="Paralelo 37 logo"
             width={40}
             height={40}
-            className="h-10 w-10"
+            className="h-10 w-auto"
           />
           <span className="text-lg font-bold tracking-tight text-foreground">
             Paralelo 37
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Navegacion principal">
+        <nav
+          className="hidden items-center gap-8 md:flex"
+          aria-label="Navegacion principal"
+        >
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -44,7 +47,11 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Button asChild size="sm" className="bg-olive text-white hover:bg-olive-light">
+          <Button
+            asChild
+            size="sm"
+            className="bg-olive text-white hover:bg-olive-light"
+          >
             <Link href="#tickets">Entradas</Link>
           </Button>
         </nav>
@@ -54,12 +61,19 @@ export function Navbar() {
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Cerrar menu" : "Abrir menu"}
         >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {mobileOpen ? (
+            <X className="h-6 w-6" />
+          ) : (
+            <Menu className="h-6 w-6" />
+          )}
         </button>
       </div>
 
       {mobileOpen && (
-        <nav className="border-t border-border bg-card px-6 py-4 md:hidden" aria-label="Navegacion movil">
+        <nav
+          className="border-t border-border bg-card px-6 py-4 md:hidden"
+          aria-label="Navegacion movil"
+        >
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
               <Link
@@ -71,7 +85,11 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Button asChild size="sm" className="bg-olive text-white hover:bg-olive-light w-fit">
+            <Button
+              asChild
+              size="sm"
+              className="bg-olive text-white hover:bg-olive-light w-fit"
+            >
               <Link href="#tickets" onClick={() => setMobileOpen(false)}>
                 Entradas
               </Link>
@@ -80,5 +98,5 @@ export function Navbar() {
         </nav>
       )}
     </header>
-  )
+  );
 }

@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import Link from "next/link"
-import { motion } from "framer-motion"
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
 
 export function Footer() {
   return (
@@ -20,15 +20,18 @@ export function Footer() {
             alt="Paralelo 37"
             width={32}
             height={32}
-            className="h-8 w-8"
+            className="h-8 w-auto"
           />
           <div>
             <p className="text-sm font-bold text-foreground">Paralelo 37</p>
-            <p className="text-xs text-muted-foreground">Jaen, Espana</p>
+            <p className="text-xs text-muted-foreground">Jaén, España</p>
           </div>
         </div>
 
-        <nav className="flex flex-wrap items-center justify-center gap-6" aria-label="Enlaces del pie">
+        <nav
+          className="flex flex-wrap items-center justify-center gap-6"
+          aria-label="Enlaces del pie"
+        >
           {[
             { href: "#speakers", label: "Speakers" },
             { href: "#tracks", label: "Tracks" },
@@ -48,13 +51,13 @@ export function Footer() {
 
         <div className="text-center md:text-right">
           <p className="font-mono text-xs text-muted-foreground">
-            {'// Made with <3 in Jaen'}
+            {"// Made with <3 in Jaén"}
           </p>
           <p className="mt-1 font-mono text-xs text-muted-foreground">
-            {'latitude: 37.7796\u00B0 N'}
+            {"latitude: 37.7796\u00B0 N"}
           </p>
         </div>
       </motion.div>
     </footer>
-  )
+  );
 }

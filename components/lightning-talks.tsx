@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { motion, useMotionValue, useTransform, animate } from "framer-motion"
+import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import {
   Zap,
   Timer,
@@ -8,8 +8,8 @@ import {
   Lightbulb,
   ClipboardList,
   ChevronRight,
-} from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const rules = [
   {
@@ -30,7 +30,7 @@ const rules = [
     description:
       "No hace falta ser un ponente profesional. Solo necesitas ganas de compartir algo con la comunidad.",
   },
-]
+];
 
 const ideas = [
   "Como borre la base de datos de un cliente y sobrevivi",
@@ -39,27 +39,27 @@ const ideas = [
   "Mi setup de teclado mecanico: necesitas gastar 300 euros?",
   "El bug que me tuvo 3 dias sin dormir",
   "Automatiza tu vida con scripts de 20 lineas",
-]
+];
 
 function TypingText({ text, delay = 0 }: { text: string; delay?: number }) {
-  const [displayed, setDisplayed] = useState("")
-  const [started, setStarted] = useState(false)
+  const [displayed, setDisplayed] = useState("");
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
-    const timeout = setTimeout(() => setStarted(true), delay)
-    return () => clearTimeout(timeout)
-  }, [delay])
+    const timeout = setTimeout(() => setStarted(true), delay);
+    return () => clearTimeout(timeout);
+  }, [delay]);
 
   useEffect(() => {
-    if (!started) return
-    let i = 0
+    if (!started) return;
+    let i = 0;
     const interval = setInterval(() => {
-      setDisplayed(text.slice(0, i + 1))
-      i++
-      if (i >= text.length) clearInterval(interval)
-    }, 30)
-    return () => clearInterval(interval)
-  }, [started, text])
+      setDisplayed(text.slice(0, i + 1));
+      i++;
+      if (i >= text.length) clearInterval(interval);
+    }, 30);
+    return () => clearInterval(interval);
+  }, [started, text]);
 
   return (
     <span>
@@ -68,28 +68,28 @@ function TypingText({ text, delay = 0 }: { text: string; delay?: number }) {
         <span className="animate-pulse text-olive">|</span>
       )}
     </span>
-  )
+  );
 }
 
 function CountdownRing() {
-  const [count, setCount] = useState(5)
-  const [isRunning, setIsRunning] = useState(false)
-  const circumference = 2 * Math.PI * 40
+  const [count, setCount] = useState(5);
+  const [isRunning, setIsRunning] = useState(false);
+  const circumference = 2 * Math.PI * 40;
 
   useEffect(() => {
-    if (!isRunning || count <= 0) return
-    const timer = setTimeout(() => setCount(count - 1), 1000)
-    return () => clearTimeout(timer)
-  }, [isRunning, count])
+    if (!isRunning || count <= 0) return;
+    const timer = setTimeout(() => setCount(count - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [isRunning, count]);
 
   return (
     <button
       onClick={() => {
         if (count <= 0) {
-          setCount(5)
-          setIsRunning(false)
+          setCount(5);
+          setIsRunning(false);
         } else {
-          setIsRunning(!isRunning)
+          setIsRunning(!isRunning);
         }
       }}
       className="group relative flex h-24 w-24 items-center justify-center transition-transform hover:scale-105"
@@ -127,12 +127,72 @@ function CountdownRing() {
         {count <= 0 ? "!" : `0:0${count}`}
       </span>
     </button>
-  )
+  );
+}
+
+function CountdownTimer({ targetDate }: { targetDate: string }) {
+  const [count, setCount] = useState(300); // 5 minutos en segundos
+  const [isRunning, setIsRunning] = useState(false);
+  const circumference = 2 * Math.PI * 40;
+
+  useEffect(() => {
+    if (isRunning && count > 0) {
+      const timer = setTimeout(() => {
+        setCount((prevCount) => prevCount - 1);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [isRunning, count]);
+
+  const minutes = Math.floor(count / 60);
+  const seconds = count % 60;
+
+  return (
+    <button
+      onClick={() => setIsRunning(!isRunning)}
+      className="group relative flex h-24 w-24 items-center justify-center transition-transform hover:scale-105"
+      aria-label={isRunning ? "Pausar cronómetro" : "Iniciar cronómetro"}
+    >
+      <svg className="absolute inset-0 -rotate-90" viewBox="0 0 96 96">
+        <circle
+          cx="48"
+          cy="48"
+          r="40"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="4"
+          className="text-muted-foreground"
+        />
+        <circle
+          cx="48"
+          cy="48"
+          r="40"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="4"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference - (circumference * count) / 300}
+          className="text-olive"
+          style={{ transition: "stroke-dashoffset 0.3s linear" }}
+        />
+      </svg>
+      <span
+        className={`font-mono text-2xl font-bold transition-colors ${
+          count <= 10 ? "text-red-500" : "text-foreground"
+        }`}
+      >
+        {count <= 0 ? "!" : `${minutes}:${seconds.toString().padStart(2, "0")}`}
+      </span>
+    </button>
+  );
 }
 
 export function LightningTalks() {
   return (
-    <section id="lightning" className="relative overflow-hidden bg-background py-20 lg:py-28">
+    <section
+      id="lightning"
+      className="relative overflow-hidden bg-background py-20 lg:py-28"
+    >
       {/* Decorative dashed lines */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-20 left-1/4 h-px w-32 border-t border-dashed border-olive/20" />
@@ -233,7 +293,9 @@ export function LightningTalks() {
               <p className="font-mono text-xs text-muted-foreground">
                 Prueba el cronometro
               </p>
-              <CountdownRing />
+              <CountdownTimer
+                targetDate={new Date(Date.now() + 5 * 60 * 1000).toISOString()}
+              />
               <p className="text-center text-xs text-muted-foreground">
                 Haz click para iniciar
               </p>
@@ -250,8 +312,8 @@ export function LightningTalks() {
               </h4>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 Habra una pizarra fisica junto al mostrador de entrada el dia
-                del evento. Solo tienes que escribir tu nombre y el titulo de
-                tu charla. Las plazas vuelan!
+                del evento. Solo tienes que escribir tu nombre y el titulo de tu
+                charla. Las plazas vuelan!
               </p>
             </motion.div>
           </motion.div>
@@ -293,5 +355,5 @@ export function LightningTalks() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

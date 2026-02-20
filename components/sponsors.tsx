@@ -1,22 +1,38 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from "framer-motion"
-import { useState, useRef } from "react"
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  useSpring,
+  AnimatePresence,
+} from "framer-motion";
+import { useState, useRef } from "react";
 
 const collaborators = [
-  { name: "NovaTech", logo: "/images/sponsors/sponsor-1.jpg", url: "#", desc: "Soluciones cloud nativas" },
-  { name: "CloudBridge", logo: "/images/sponsors/sponsor-2.jpg", url: "#", desc: "Infraestructura cloud" },
-  { name: "DeepSense AI", logo: "/images/sponsors/sponsor-3.jpg", url: "#", desc: "Inteligencia artificial" },
-  { name: "UJA Digital", logo: "/images/sponsors/sponsor-4.jpg", url: "#", desc: "Universidad de Jaen" },
-  { name: "SecureOps", logo: "/images/sponsors/sponsor-5.jpg", url: "#", desc: "Ciberseguridad" },
-  { name: "DevForge", logo: "/images/sponsors/sponsor-6.jpg", url: "#", desc: "Herramientas para devs" },
-  { name: "Innovasur", logo: "/images/sponsors/sponsor-7.jpg", url: "#", desc: "Fundacion tecnologica" },
-  { name: "OpenJaen", logo: "/images/sponsors/sponsor-8.jpg", url: "#", desc: "Comunidad open source" },
-]
+  {
+    name: "Fundación Innovasur",
+    logo: "/images/sponsors/logoWebNegro.svg",
+    url: "https://fundacioninnovasur.com/",
+    desc: "Talento digital y la ciberseguridad",
+  },
+  {
+    name: "Ofímatica",
+    logo: "/images/sponsors/ofimatica.svg",
+    url: "https://www.ofi.es/",
+    desc: "Desarrollo software de gestión empresarial",
+  },
+  {
+    name: "Caja Rural",
+    logo: "/images/sponsors/caja-rural.png",
+    url: "https://www.cajaruraldeJaén.com/es",
+    desc: "",
+  },
+];
 
 function LogoCard({
   collab,
@@ -24,40 +40,40 @@ function LogoCard({
   hoveredIndex,
   setHoveredIndex,
 }: {
-  collab: (typeof collaborators)[0]
-  index: number
-  hoveredIndex: number | null
-  setHoveredIndex: (i: number | null) => void
+  collab: (typeof collaborators)[0];
+  index: number;
+  hoveredIndex: number | null;
+  setHoveredIndex: (i: number | null) => void;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
+  const cardRef = useRef<HTMLDivElement>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
 
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), {
     stiffness: 300,
     damping: 30,
-  })
+  });
   const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), {
     stiffness: 300,
     damping: 30,
-  })
+  });
 
-  const isHovered = hoveredIndex === index
-  const isOtherHovered = hoveredIndex !== null && hoveredIndex !== index
+  const isHovered = hoveredIndex === index;
+  const isOtherHovered = hoveredIndex !== null && hoveredIndex !== index;
 
   function handleMouseMove(e: React.MouseEvent) {
-    if (!cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width - 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5
-    mouseX.set(x)
-    mouseY.set(y)
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
   }
 
   function handleMouseLeave() {
-    mouseX.set(0)
-    mouseY.set(0)
-    setHoveredIndex(null)
+    mouseX.set(0);
+    mouseY.set(0);
+    setHoveredIndex(null);
   }
 
   return (
@@ -88,7 +104,9 @@ function LogoCard({
           transformStyle: "preserve-3d",
         }}
         animate={{
-          borderColor: isHovered ? "rgba(148, 168, 59, 0.5)" : "rgba(226, 230, 236, 1)",
+          borderColor: isHovered
+            ? "rgba(148, 168, 59, 0.5)"
+            : "rgba(226, 230, 236, 1)",
           boxShadow: isHovered
             ? "0 25px 50px -12px rgba(148, 168, 59, 0.25), 0 0 0 1px rgba(148, 168, 59, 0.1)"
             : "0 1px 3px rgba(0, 0, 0, 0.04)",
@@ -100,14 +118,6 @@ function LogoCard({
         {/* Animated shine sweep on hover */}
         <motion.div
           className="pointer-events-none absolute inset-0"
-          animate={{
-            background: isHovered
-              ? [
-                  "linear-gradient(105deg, transparent 40%, rgba(148, 168, 59, 0.08) 45%, rgba(148, 168, 59, 0.13) 50%, rgba(148, 168, 59, 0.08) 55%, transparent 60%)",
-                  "linear-gradient(105deg, transparent 0%, rgba(148, 168, 59, 0.08) 5%, rgba(148, 168, 59, 0.13) 10%, rgba(148, 168, 59, 0.08) 15%, transparent 20%)",
-                ]
-              : "linear-gradient(105deg, transparent 40%, transparent 60%)",
-          }}
           transition={{
             duration: 0.8,
             ease: "easeInOut",
@@ -202,14 +212,17 @@ function LogoCard({
         />
       </motion.a>
     </motion.div>
-  )
+  );
 }
 
 export function Sponsors() {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <section id="sponsors" className="relative overflow-hidden bg-secondary py-20 lg:py-28">
+    <section
+      id="sponsors"
+      className="relative overflow-hidden bg-secondary py-20 lg:py-28"
+    >
       <div className="relative mx-auto max-w-6xl px-6">
         <motion.div
           className="mb-16 text-center"
@@ -256,7 +269,7 @@ export function Sponsors() {
             asChild
             variant="outline"
             size="lg"
-            className="border-olive/30 text-foreground hover:border-olive hover:bg-olive/5"
+            className="border-olive/30 text-foreground hover:border-olive hover:bg-olive/10 hover:text-olive"
           >
             <Link href="#" className="flex items-center gap-2">
               Quiero colaborar
@@ -266,5 +279,5 @@ export function Sponsors() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

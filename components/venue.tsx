@@ -1,28 +1,28 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { MapPin, Train, Utensils, Building2 } from "lucide-react"
+import { motion } from "framer-motion";
+import { MapPin, Train, Utensils, Building2 } from "lucide-react";
 
 const venueInfo = [
   {
     icon: Building2,
-    title: "Fundacion Innovasur",
+    title: "Fundación Innovasur",
     description:
-      "Sede del evento. Un espacio moderno de innovacion y tecnologia en el corazon de Jaen.",
+      "Sede del evento. Un espacio moderno de innovación y tecnología único en Jaén.",
   },
   {
     icon: Train,
-    title: "Como llegar",
+    title: "Cómo llegar",
     description:
-      "Conexiones directas por tren y autobus desde Madrid, Sevilla, Granada y Cordoba.",
+      "Conexiones directas por tren y autobús desde Madrid, Sevilla, Granada y Córdoba.",
   },
   {
     icon: Utensils,
-    title: "Gastronomia",
+    title: "Gastronomía",
     description:
-      "Tapas incluidas en la entrada. Jaen es la cuna del aceite de oliva virgen extra.",
+      "Tapas incluidas en la entrada. Jaén es la cuna del aceite de oliva virgen extra.",
   },
-]
+];
 
 export function Venue() {
   return (
@@ -49,10 +49,10 @@ export function Venue() {
           transition={{ duration: 0.6 }}
         >
           <p className="mb-3 font-mono text-xs font-medium uppercase tracking-widest text-olive">
-            Ubicacion
+            Ubicación
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
-            Fundacion Innovasur, Jaen
+            Fundación Innovasur, Jaén
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Una ciudad con historia, cultura y el mejor aceite de oliva del
@@ -97,7 +97,7 @@ export function Venue() {
             >
               <MapPin className="h-4 w-4 shrink-0 text-olive" />
               <p className="text-sm font-medium text-foreground">
-                C/ Isaac Peral, 3, 23005 Jaen, Espana
+                C/ Bedmar, 31, 23009 Jaén, España
               </p>
             </motion.div>
           </div>
@@ -119,7 +119,7 @@ export function Venue() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Ubicacion Fundacion Innovasur, Jaen"
+                title="Ubicación Fundación Innovasur, Jaén"
                 className="absolute inset-0 h-full w-full"
               />
             </div>
@@ -143,5 +143,5 @@ export function Venue() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

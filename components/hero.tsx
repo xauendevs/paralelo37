@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import Link from "next/link"
-import { CalendarDays, MapPin } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { motion } from "framer-motion"
-import { CountdownTimer } from "@/components/countdown-timer"
+import Image from "next/image";
+import Link from "next/link";
+import { CalendarDays, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import { CountdownTimer } from "@/components/countdown-timer";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -14,7 +14,7 @@ const fadeUp = {
     y: 0,
     transition: { delay: 0.15 * i, duration: 0.7, ease: [0.22, 1, 0.36, 1] },
   }),
-}
+};
 
 export function Hero() {
   return (
@@ -31,6 +31,9 @@ export function Hero() {
 
       {/* Animated latitude line */}
       <div className="pointer-events-none absolute top-1/2 left-0 z-10 flex w-full -translate-y-1/2 items-center">
+        <p className="absolute left-4 -top-4 font-mono text-xs text-olive/50">
+          latitude: 37.7796° N
+        </p>
         <div className="animate-latitude-draw h-[2px] bg-olive/20" />
       </div>
 
@@ -43,17 +46,32 @@ export function Hero() {
       <motion.div
         className="absolute top-40 right-[20%] h-3 w-3 rounded-full bg-navy/10"
         animate={{ y: [6, -6, 6] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        transition={{
+          duration: 5,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 1,
+        }}
       />
       <motion.div
         className="absolute bottom-32 left-[25%] h-1.5 w-1.5 rounded-full bg-olive/20"
         animate={{ y: [-5, 10, -5] }}
-        transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+        transition={{
+          duration: 3.5,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 0.5,
+        }}
       />
       <motion.div
         className="absolute bottom-48 right-[10%] h-2 w-2 rounded-full bg-navy/15"
         animate={{ y: [4, -8, 4] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        transition={{
+          duration: 4.5,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 2,
+        }}
       />
 
       <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pt-24 pb-16 text-center lg:pt-36 lg:pb-24">
@@ -64,10 +82,10 @@ export function Hero() {
         >
           <Image
             src="/images/logo.png"
-            alt="Paralelo 37 Jaen"
+            alt="Paralelo 37 Jaén"
             width={180}
             height={180}
-            className="mb-8 h-44 w-44 drop-shadow-lg"
+            className="mb-8 h-52 w-auto drop-shadow-lg"
             priority
           />
         </motion.div>
@@ -91,12 +109,16 @@ export function Hero() {
         >
           Donde el{" "}
           <span className="relative inline-block">
-            <span className="relative z-10">codigo</span>
+            <span className="relative z-10">código</span>
             <motion.span
               className="absolute bottom-1 left-0 z-0 h-3 w-full bg-olive/20 md:h-4"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ delay: 0.8, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                delay: 0.8,
+                duration: 0.6,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               style={{ originX: 0 }}
             />
           </span>{" "}
@@ -107,7 +129,11 @@ export function Hero() {
               className="absolute bottom-1 left-0 z-0 h-3 w-full bg-olive/20 md:h-4"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ delay: 1.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                delay: 1.1,
+                duration: 0.6,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               style={{ originX: 0 }}
             />
           </span>
@@ -120,8 +146,8 @@ export function Hero() {
           variants={fadeUp}
           className="mb-10 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl"
         >
-          La primera conferencia de ingenieria de software en Jaen. Un dia completo
-          de charlas, talleres y networking en el corazon de Andalucia.
+          La primera conferencia de ingenieria de software en Jaén. Un dia
+          completo de charlas, talleres y networking en el corazon de Andalucia.
         </motion.p>
 
         <motion.div
@@ -137,7 +163,7 @@ export function Hero() {
           </span>
           <span className="flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 shadow-sm">
             <MapPin className="h-4 w-4 text-olive" />
-            Jaen, Espana
+            Jaén, España
           </span>
         </motion.div>
 
@@ -159,9 +185,9 @@ export function Hero() {
             asChild
             variant="outline"
             size="lg"
-            className="border-border text-foreground hover:bg-secondary"
+            className="border-olive/30 text-foreground hover:border-olive hover:bg-olive/5 hover:text-olive"
           >
-            <Link href="#cfp">Propone una charla</Link>
+            <Link href="#cfp">Enviar propuesta</Link>
           </Button>
         </motion.div>
 
@@ -177,5 +203,5 @@ export function Hero() {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

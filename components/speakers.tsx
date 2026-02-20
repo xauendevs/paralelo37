@@ -1,33 +1,37 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import Image from "next/image";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
+  Linkedin,
   Twitter,
   Github,
   Globe,
   X,
   ChevronLeft,
   ChevronRight,
-} from "lucide-react"
+} from "lucide-react";
 
 const speakers = [
   {
-    name: "Elena Rodriguez",
-    role: "Staff Engineer @ Vercel",
-    topic: "Edge Computing & DX",
-    image: "/images/speakers/speaker-1.jpg",
-    bio: "Lleva 10 anos construyendo herramientas para desarrolladores. Antes de Vercel, trabajo en Netlify y contribuyo a varios proyectos open source de la JAMstack.",
-    social: { type: "twitter" as const, url: "#" },
+    name: "Rosa Siles",
+    role: "Directora Ejecutiva @ Founders Andalucía",
+    topic: "Emprendimiento e innovación",
+    image: "/images/speakers/rosa-siles.jpg",
+    bio: "Directiva y referente del ecosistema emprendedor andaluz. Ha sido directora gerente de Andalucía Emprende y actualmente lidera Founders Andalucía, impulsando la colaboración entre startups, inversores e instituciones. Cuenta con una sólida trayectoria en innovación, liderazgo estratégico y desarrollo empresarial.",
+    social: {
+      type: "linkedin" as const,
+      url: "https://www.linkedin.com/in/rosasiles",
+    },
   },
   {
-    name: "Marco Fischer",
-    role: "Principal Architect @ Thoughtworks",
-    topic: "Evolutionary Architecture",
-    image: "/images/speakers/speaker-2.jpg",
-    bio: "Autor de 'Building Evolutionary Architectures'. Consultor de transformacion digital con mas de 15 anos de experiencia en sistemas distribuidos.",
-    social: { type: "github" as const, url: "#" },
+    name: "Carlos Barroso",
+    role: "Profesor de FP @ IES Fernando III (Martos)",
+    topic: "Videojuegos AR/VR",
+    image: "/images/speakers/carlos-barroso.png",
+    bio: "Docente en Formación Profesional en el IES Fernando III de Martos, imparte módulos relacionados con digitalización y programación dentro de los ciclos formativos superiores. Participa activamente en la FP dual y en iniciativas educativas para conectar la educación con el entorno productivo local.",
+    social: { type: "linkedin" as const, url: "#" },
   },
   {
     name: "Amara Okafor",
@@ -77,18 +81,24 @@ const speakers = [
     bio: "Lidera equipos de mas de 200 ingenieros. Pionera del modelo Squad en Spotify y autora de multiples publicaciones sobre cultura engineering.",
     social: { type: "twitter" as const, url: "#" },
   },
-]
+];
 
-const SocialIcon = ({ type }: { type: "twitter" | "github" | "globe" }) => {
+const SocialIcon = ({
+  type,
+}: {
+  type: "twitter" | "github" | "globe" | "linkedin";
+}) => {
   switch (type) {
     case "twitter":
-      return <Twitter className="h-4 w-4" />
+      return <Twitter className="h-4 w-4" />;
     case "github":
-      return <Github className="h-4 w-4" />
+      return <Github className="h-4 w-4" />;
     case "globe":
-      return <Globe className="h-4 w-4" />
+      return <Globe className="h-4 w-4" />;
+    case "linkedin":
+      return <Linkedin className="h-4 w-4" />;
   }
-}
+};
 
 /* No canvas needed - using CSS-only approach for subtle 8-bit feel */
 
@@ -97,11 +107,11 @@ function SpeakerCard({
   index,
   onSelect,
 }: {
-  speaker: (typeof speakers)[0]
-  index: number
-  onSelect: () => void
+  speaker: (typeof speakers)[0];
+  index: number;
+  onSelect: () => void;
 }) {
-  const [isHovered, setIsHovered] = useState(false)
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
     <motion.div
@@ -131,9 +141,7 @@ function SpeakerCard({
             fill
             className="object-cover transition-all duration-500 ease-in-out"
             style={{
-              filter: isHovered
-                ? "contrast(1.15) saturate(0.85)"
-                : "none",
+              filter: isHovered ? "contrast(1.15) saturate(0.85)" : "none",
             }}
             sizes="(max-width: 768px) 260px, 300px"
           />
@@ -217,15 +225,15 @@ function SpeakerCard({
         <div className="h-1 w-0 bg-olive transition-all duration-500 group-hover:w-full" />
       </motion.div>
     </motion.div>
-  )
+  );
 }
 
 function SpeakerModal({
   speaker,
   onClose,
 }: {
-  speaker: (typeof speakers)[0]
-  onClose: () => void
+  speaker: (typeof speakers)[0];
+  onClose: () => void;
 }) {
   return (
     <motion.div
@@ -314,33 +322,33 @@ function SpeakerModal({
         </div>
       </motion.div>
     </motion.div>
-  )
+  );
 }
 
 export function Speakers() {
   const [selectedSpeaker, setSelectedSpeaker] = useState<
     (typeof speakers)[0] | null
-  >(null)
-  const [scrollRef, setScrollRef] = useState<HTMLDivElement | null>(null)
+  >(null);
+  const [scrollRef, setScrollRef] = useState<HTMLDivElement | null>(null);
 
   const scroll = (direction: "left" | "right") => {
-    if (!scrollRef) return
-    const amount = 320
+    if (!scrollRef) return;
+    const amount = 320;
     scrollRef.scrollBy({
       left: direction === "left" ? -amount : amount,
       behavior: "smooth",
-    })
-  }
+    });
+  };
 
   return (
     <>
       <section
         id="speakers"
-        className="overflow-hidden bg-background py-20 lg:py-28"
+        className="overflow-hidden bg-background py-20 lg:py-28 flex flex-col"
       >
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-6xl px-6 w-full ">
           <motion.div
-            className="mb-14 flex flex-col items-center text-center md:flex-row md:items-end md:justify-between md:text-left"
+            className="mb-8 flex flex-col items-center text-center md:flex-row md:items-end md:justify-between md:text-left"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -390,7 +398,7 @@ export function Speakers() {
           {/* Scrollable container */}
           <div
             ref={(el) => setScrollRef(el)}
-            className="scrollbar-hide flex gap-6 overflow-x-auto px-6 pb-6 md:px-16"
+            className="scrollbar-hide flex gap-6 overflow-x-auto px-6 pb-6 pt-6 md:px-16"
           >
             {speakers.map((speaker, i) => (
               <SpeakerCard
@@ -414,5 +422,5 @@ export function Speakers() {
         )}
       </AnimatePresence>
     </>
-  )
+  );
 }
